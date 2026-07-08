@@ -1,0 +1,14 @@
+{
+  "water":       {"admissible": true,  "para": "2.1", "note": "Drinking water facilities", "verified": false},
+  "road":        {"admissible": true,  "para": "2.3", "note": "Roads, pathways, footpaths", "verified": false},
+  "drainage":    {"admissible": true,  "para": "2.4", "note": "Drainage and sanitation", "verified": false},
+  "health":      {"admissible": true,  "para": "2.6", "note": "Public health facilities", "verified": false},
+  "education":   {"admissible": true,  "para": "2.8", "note": "School / education infrastructure", "verified": false},
+  "sanitation":  {"admissible": true,  "para": "2.4", "note": "Sanitation and toilets", "verified": false},
+  "safety":      {"admissible": true,  "para": "2.5", "note": "Street lighting / public safety", "verified": false},
+  "electricity": {"admissible": true,  "para": "2.5", "note": "Public lighting", "verified": false},
+  "civic":       {"admissible": true,  "para": "2.7", "note": "Community assets / halls", "verified": false},
+  "park":        {"admissible": true,  "para": "2.9", "note": "Parks and public spaces", "verified": false},
+  "office_expense": {"admissible": false, "para": "3.1", "note": "Office / recurring expenditure — INADMISSIBLE", "verified": false},
+  "_meta": {"warning": "Paragraph references are PLACEHOLDERS. Verify every para against the official MPLADS Guidelines 2023 PDF before any real dispatch (Law 2: nothing fake presented as real)."}
+}

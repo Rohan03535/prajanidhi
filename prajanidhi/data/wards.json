@@ -1,0 +1,28 @@
+[
+  {"id":"ADG","name":"Addagutta","population":55,"deprivation":0.85,"facility_gap":0.80,"past_spend_norm":0.10,"submissions_recorded":35,"lat":17.4820,"lng":78.5090,
+   "candidate_works":[{"name":"Secondary school block","category":"education","cost":85}]},
+  {"id":"BHK","name":"Bholakpur","population":47,"deprivation":0.82,"facility_gap":0.75,"past_spend_norm":0.05,"submissions_recorded":30,"lat":17.4210,"lng":78.4995,
+   "candidate_works":[{"name":"Sewerage + drinking water line","category":"water","cost":90}]},
+  {"id":"NML","name":"Namalagundu","population":29,"deprivation":0.78,"facility_gap":0.60,"past_spend_norm":0.15,"submissions_recorded":25,"lat":17.4320,"lng":78.5110,
+   "candidate_works":[{"name":"Streetlights + drain covers","category":"safety","cost":50}]},
+  {"id":"BHG","name":"Bhoiguda","population":33,"deprivation":0.72,"facility_gap":0.68,"past_spend_norm":0.20,"submissions_recorded":40,"lat":17.4390,"lng":78.5065,
+   "candidate_works":[{"name":"Anganwadi + water tank","category":"water","cost":65}]},
+  {"id":"STF","name":"Sitaphalmandi","population":51,"deprivation":0.68,"facility_gap":0.62,"past_spend_norm":0.25,"submissions_recorded":55,"lat":17.4180,"lng":78.5155,
+   "candidate_works":[{"name":"Piped water extension","category":"water","cost":80}]},
+  {"id":"MSB","name":"Musheerabad","population":49,"deprivation":0.60,"facility_gap":0.55,"past_spend_norm":0.35,"submissions_recorded":90,"lat":17.4120,"lng":78.5015,
+   "candidate_works":[{"name":"PHC equipment + toilets","category":"health","cost":60}]},
+  {"id":"MET","name":"Mettuguda","population":36,"deprivation":0.55,"facility_gap":0.45,"past_spend_norm":0.40,"submissions_recorded":70,"lat":17.4340,"lng":78.5210,
+   "candidate_works":[{"name":"Drainage rebuild, Zone 3","category":"drainage","cost":70}]},
+  {"id":"LLP","name":"Lalapet","population":40,"deprivation":0.50,"facility_gap":0.40,"past_spend_norm":0.45,"submissions_recorded":80,"lat":17.4300,"lng":78.5350,
+   "candidate_works":[{"name":"Bus shelter + drains","category":"drainage","cost":55}]},
+  {"id":"BSL","name":"Bansilalpet","population":31,"deprivation":0.35,"facility_gap":0.30,"past_spend_norm":0.60,"submissions_recorded":120,"lat":17.4415,"lng":78.4975,
+   "candidate_works":[{"name":"Road resurfacing","category":"road","cost":45}]},
+  {"id":"RGP","name":"Ramgopalpet","population":38,"deprivation":0.30,"facility_gap":0.25,"past_spend_norm":0.70,"submissions_recorded":150,"lat":17.4360,"lng":78.4985,
+   "candidate_works":[{"name":"Junction beautification","category":"road","cost":40}]},
+  {"id":"TRK","name":"Tarnaka","population":45,"deprivation":0.28,"facility_gap":0.22,"past_spend_norm":0.65,"submissions_recorded":165,"lat":17.4265,"lng":78.5290,
+   "candidate_works":[{"name":"Community hall renovation","category":"civic","cost":55}]},
+  {"id":"MRP","name":"Marredpally","population":42,"deprivation":0.22,"facility_gap":0.18,"past_spend_norm":0.80,"submissions_recorded":180,"lat":17.4475,"lng":78.5015,
+   "candidate_works":[
+     {"name":"Park & footpath upgrade","category":"park","cost":45},
+     {"name":"Ward office AC & furniture","category":"office_expense","cost":20}]}
+]

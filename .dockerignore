@@ -1,0 +1,16 @@
+# never ship secrets to the image
+secrets/
+.env
+
+# runtime scratch (but keep state/extract_cache.json — Dockerfile copies it explicitly)
+state/*
+!state/extract_cache.json
+output/
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.claude/
+scratch_*
+*.md

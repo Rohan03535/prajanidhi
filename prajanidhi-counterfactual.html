@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PrajaNidhi — The Counterfactual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1929; --ink-2:#152540; --ink-3:#1D3253;
+    --rule:#263B5C; --rule-soft:rgba(212,169,74,.14);
+    --brass:#D4A94A; --brass-dim:#9c7d38;
+    --teal:#37B79B; --teal-dim:#1f6a5b;
+    --coral:#E8623D; --coral-dim:#7d3826;
+    --text:#EAF0F8; --muted:#8A9EBE; --faint:#54688a;
+    --paper:#F3EFE4;
+    --shadow:0 18px 50px -20px rgba(0,0,0,.65);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--ink); color:var(--text);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),
+      radial-gradient(1200px 600px at 80% -10%, rgba(212,169,74,.06), transparent 60%);
+    background-size:100% 34px, auto;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+
+  /* ---------- header ---------- */
+  header{border-bottom:1px solid var(--rule);padding:22px 0 18px;position:relative}
+  .topbar{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:baseline;gap:12px}
+  .mark-dev{font-family:"IBM Plex Sans Devanagari",sans-serif;font-weight:600;
+    font-size:30px;color:var(--brass);letter-spacing:.5px;line-height:1}
+  .mark-lat{font-family:"Fraunces",serif;font-weight:500;font-size:27px;letter-spacing:.3px}
+  .mark-lat .n{color:var(--brass)}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--faint)}
+  .budget{text-align:right}
+  .budget .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--faint);display:block;margin-bottom:3px}
+  .budget .v{font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600;color:var(--brass)}
+
+  /* ---------- thesis ---------- */
+  .thesis{padding:46px 0 30px;max-width:820px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--coral);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:26px;height:1px;background:var(--coral)}
+  h1{font-family:"Fraunces",serif;font-weight:400;font-size:clamp(30px,4.6vw,52px);
+    line-height:1.08;letter-spacing:-.01em;margin:0 0 20px}
+  h1 em{font-style:italic;color:var(--brass)}
+  .lede{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:660px}
+  .lede b{color:var(--text);font-weight:600}
+
+  /* ---------- console ---------- */
+  .console{margin:14px 0 40px;border:1px solid var(--rule);border-radius:14px;
+    background:linear-gradient(180deg,var(--ink-2),#111f36);box-shadow:var(--shadow);overflow:hidden}
+  .console-head{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:16px 22px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+  .console-head .label{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted)}
+
+  /* slider */
+  .dial{display:flex;align-items:center;gap:16px;flex:1;min-width:280px;max-width:520px}
+  .dial .end{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--faint);white-space:nowrap}
+  .dial .end.hot{color:var(--brass)}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:4px;flex:1;border-radius:4px;
+    background:linear-gradient(90deg,var(--coral),var(--brass),var(--teal));outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--brass);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper);
+    border:2px solid var(--brass);cursor:pointer}
+  .stance{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);min-width:150px;text-align:right}
+  .stance b{color:var(--teal)}
+
+  /* two panels */
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
+  .panel{background:var(--ink-2);padding:22px}
+  .panel-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+  .panel-title{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .panel.naive .panel-title{color:var(--coral)}
+  .panel.ours  .panel-title{color:var(--teal)}
+  .panel-sub{font-size:12.5px;color:var(--faint);margin-bottom:18px}
+
+  .ward{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;
+    padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);transition:opacity .5s ease}
+  .ward:last-child{border-bottom:none}
+  .ward.unfunded{opacity:.34}
+  .need{height:22px;border-radius:2px;position:relative;background:rgba(255,255,255,.06)}
+  .need span{position:absolute;bottom:0;left:0;right:0;border-radius:2px;transition:height .4s ease}
+  .wname{font-size:13.5px;font-weight:500;line-height:1.15}
+  .wwork{font-size:11px;color:var(--faint)}
+  .wamt{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-variant-numeric:tabular-nums;
+    text-align:right;color:var(--faint);white-space:nowrap}
+  .ward.funded .wamt{color:var(--text)}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+  .panel.naive .ward.funded .dot{background:var(--coral)}
+  .panel.ours  .ward.funded .dot{background:var(--teal)}
+
+  /* metrics */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border-top:1px solid var(--rule)}
+  .metric{background:#111f36;padding:16px 18px}
+  .metric .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--faint);display:block;margin-bottom:8px;line-height:1.3;min-height:26px}
+  .metric .v{font-family:"IBM Plex Mono",monospace;font-size:27px;font-weight:600;line-height:1}
+  .metric .v small{font-size:14px;color:var(--muted);font-weight:400}
+  .metric.naive .v{color:var(--coral)}
+  .metric.ours  .v{color:var(--teal)}
+  .metric .delta{font-family:"IBM Plex Mono",monospace;font-size:11px;margin-top:6px;color:var(--muted)}
+
+  .mrow-label{background:#0d1a2d;padding:9px 18px;font-family:"IBM Plex Mono",monospace;
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);
+    grid-column:1/-1;border-top:1px solid var(--rule)}
+
+  /* lens callout */
+  .lens{margin:36px 0 10px;border:1px solid var(--rule-soft);border-left:3px solid var(--brass);
+    background:linear-gradient(90deg,rgba(212,169,74,.06),transparent);border-radius:0 12px 12px 0;padding:22px 24px}
+  .lens h3{font-family:"Fraunces",serif;font-weight:500;font-size:20px;margin:0 0 6px}
+  .lens p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.55;max-width:720px}
+  .lens .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--coral-dim);
+    color:var(--text);padding:6px 12px;border-radius:20px;background:rgba(232,98,61,.08)}
+  .chip b{color:var(--coral)}
+
+  /* footer */
+  footer{border-top:1px solid var(--rule);margin-top:46px;padding:26px 0 60px}
+  .foot-line{font-family:"Fraunces",serif;font-style:italic;font-size:20px;color:var(--text);margin-bottom:20px}
+  .foot-line b{color:var(--brass);font-style:normal;font-weight:500}
+  .stack{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .stack span{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--muted);
+    border:1px solid var(--rule);padding:5px 10px;border-radius:5px}
+  .disclaimer{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--faint);line-height:1.6;max-width:760px}
+  .disclaimer b{color:var(--coral)}
+
+  @media(max-width:760px){
+    .panels{grid-template-columns:1fr}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .console-head{flex-direction:column;align-items:stretch}
+    .stance{text-align:left}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <div>
+      <div class="eyebrow" style="margin-bottom:8px">MPLADS · Constituency Development Planning</div>
+      <div class="brand">
+        <span class="mark-dev">प्रजानिधि</span>
+        <span class="mark-lat">Praja<span class="n">Nidhi</span></span>
+      </div>
+    </div>
+    <div class="budget">
+      <span class="k">Secunderabad PC · Annual Fund</span>
+      <span class="v num">₹5.00<span style="font-size:15px;color:var(--muted)"> Cr</span></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="thesis">
+    <div class="kicker">The same ₹5 crore · two ways to spend it</div>
+    <h1>The loudest ward is rarely the <em>neediest</em> one.</h1>
+    <p class="lede">CAG audits have flagged for years that MPLADS work selection
+      "lacked transparency." When you fund whoever petitions hardest, money follows
+      connection — not need. <b>Drag the dial.</b> Watch the same budget move from
+      the wards that shout to the wards that were never heard.</p>
+  </section>
+
+  <div class="console">
+    <div class="console-head">
+      <span class="label">Allocation dial</span>
+      <div class="dial">
+        <span class="end hot">Reach</span>
+        <input id="dial" type="range" min="0" max="100" value="100" aria-label="Equity to reach balance" />
+        <span class="end hot">Equity</span>
+      </div>
+      <div class="stance">stance: <b id="stance">Equity-first</b></div>
+    </div>
+
+    <div class="panels">
+      <div class="panel naive">
+        <div class="panel-head">
+          <span class="panel-title">Without PrajaNidhi</span>
+        </div>
+        <div class="panel-sub">Fund the wards that petition loudest →</div>
+        <div id="list-naive"></div>
+      </div>
+      <div class="panel ours">
+        <div class="panel-head">
+          <span class="panel-title">With PrajaNidhi</span>
+        </div>
+        <div class="panel-sub">Fund need-weighted citizen benefit, under the same rules →</div>
+        <div id="list-ours"></div>
+      </div>
+    </div>
+
+    <div class="metrics" id="metrics"></div>
+  </div>
+
+  <section class="lens">
+    <h3>The lens — not a grade</h3>
+    <p>We don't claim to spend better than the office. We surface what a data-blind
+      process can't see: <b style="color:var(--text)">high-deprivation wards that a loudness-driven
+      allocation leaves with nothing</b> — and the citizen evidence and census data
+      that would have flagged them.</p>
+    <div class="chips" id="lens-chips"></div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="foot-line">The MP stays the decision-maker. <b>We make the decision defensible.</b></div>
+  <div class="stack">
+    <span>Vertex AI · Gemini</span><span>Cloud Speech-to-Text</span><span>OR-Tools CP-SAT</span>
+    <span>Firestore + BigQuery</span><span>Cloud Run</span><span>Google Maps Platform</span>
+  </div>
+  <p class="disclaimer">
+    <b>ILLUSTRATIVE / SYNTHETIC DATA.</b> Ward figures below are placeholders for a live prototype and are
+    <b>not</b> real GHMC/Census values — the real data spine replaces them. Allocation shown here uses a
+    transparent greedy weighted-knapsack; production allocation runs OR-Tools CP-SAT under full MPLADS
+    admissibility + category caps. Every funded work traces to specific submissions and datapoints; nothing
+    enters a plan without human approval.
+  </p>
+</footer>
+
+<script>
+  // ---- illustrative ward data (SYNTHETIC — replaced by the real data spine) ----
+  // depr: deprivation index 0..1 (higher = needier) · subs: citizen submissions (loudness)
+  const BUDGET = 500; // ₹ lakh  == ₹5.00 Cr
+  const WARDS = [
+    {id:'ADG', name:'Addagutta',     pop:55, depr:.85, subs:35,  work:'Secondary school block',      cost:85},
+    {id:'BHK', name:'Bholakpur',     pop:47, depr:.82, subs:30,  work:'Sewerage + drinking water',   cost:90},
+    {id:'NML', name:'Namalagundu',   pop:29, depr:.78, subs:25,  work:'Streetlights + drain covers', cost:50},
+    {id:'BHG', name:'Bhoiguda',      pop:33, depr:.72, subs:40,  work:'Anganwadi + water tank',      cost:65},
+    {id:'STF', name:'Sitaphalmandi', pop:51, depr:.68, subs:55,  work:'Piped water extension',       cost:80},
+    {id:'MSB', name:'Musheerabad',   pop:49, depr:.60, subs:90,  work:'PHC equipment + toilets',     cost:60},
+    {id:'MET', name:'Mettuguda',     pop:36, depr:.55, subs:70,  work:'Drainage rebuild, Zone 3',    cost:70},
+    {id:'LLP', name:'Lalapet',       pop:40, depr:.50, subs:80,  work:'Bus shelter + drains',        cost:55},
+    {id:'BSL', name:'Bansilalpet',   pop:31, depr:.35, subs:120, work:'Road resurfacing',            cost:45},
+    {id:'RGP', name:'Ramgopalpet',   pop:38, depr:.30, subs:150, work:'Junction beautification',     cost:40},
+    {id:'TRK', name:'Tarnaka',       pop:45, depr:.28, subs:165, work:'Community hall renovation',   cost:55},
+    {id:'MRP', name:'Marredpally',   pop:42, depr:.22, subs:180, work:'Park & footpath upgrade',     cost:45},
+  ];
+  const HIGH_NEED = WARDS.filter(w=>w.depr>=.65).length; // 5
+  const TOTAL_NEED = WARDS.reduce((s,w)=>s+w.pop*w.depr,0);
+
+  // greedy fill under budget, given a scoring fn (higher = fund first)
+  function allocate(scoreFn){
+    const ranked=[...WARDS].sort((a,b)=>scoreFn(b)-scoreFn(a));
+    const funded=new Set(); let spent=0;
+    for(const w of ranked){ if(spent+w.cost<=BUDGET){funded.add(w.id);spent+=w.cost;} }
+    return {funded,spent};
+  }
+  // naive: loudness only.  ours(t): benefit = pop * (t*depr + (1-t)*0.5), value density = benefit/cost
+  const naive = allocate(w=>w.subs);
+  const ours  = t => allocate(w=> (w.pop*(t*w.depr+(1-t)*0.5))/w.cost );
+
+  function metricsFor(a){
+    const f=WARDS.filter(w=>a.funded.has(w.id));
+    return {
+      wards:f.length,
+      highNeed:f.filter(w=>w.depr>=.65).length,
+      coverage:Math.round(f.reduce((s,w)=>s+w.pop*w.depr,0)/TOTAL_NEED*100),
+      pop:f.reduce((s,w)=>s+w.pop,0),
+    };
+  }
+
+  // render one panel's ward list (sorted by deprivation desc — neediest on top)
+  function renderList(elId,a,cls){
+    const rows=[...WARDS].sort((x,y)=>y.depr-x.depr).map(w=>{
+      const on=a.funded.has(w.id);
+      const col = w.depr>=.65?'var(--coral)':w.depr>=.45?'var(--brass)':'var(--teal-dim)';
+      return `<div class="ward ${on?'funded':'unfunded'}">
+        <div class="need" title="deprivation ${w.depr}"><span style="height:${Math.round(w.depr*100)}%;background:${col}"></span></div>
+        <div><div class="wname">${on?'<i class="dot"></i>':''}${w.name}</div><div class="wwork">${w.work}</div></div>
+        <div class="wamt">${on?('₹'+w.cost+'L'):'—'}</div>
+      </div>`;
+    }).join('');
+    document.getElementById(elId).innerHTML=rows;
+  }
+
+  function renderMetrics(mN,mO){
+    const cell=(cls,k,v,unit,delta)=>`<div class="metric ${cls}"><span class="k">${k}</span>
+      <span class="v num">${v}${unit||''}</span>${delta?`<div class="delta">${delta}</div>`:''}</div>`;
+    document.getElementById('metrics').innerHTML =
+        cell('naive','Wards funded',mN.wards,'')
+      + cell('naive','High-need wards funded',mN.highNeed,`<small>/${HIGH_NEED}</small>`)
+      + cell('naive','Need-coverage score',mN.coverage,'%')
+      + cell('naive','Population reached',mN.pop,'<small>k</small>')
+      + cell('ours','Wards funded',mO.wards,'',arrow(mO.wards-mN.wards,'wards'))
+      + cell('ours','High-need wards funded',mO.highNeed,`<small>/${HIGH_NEED}</small>`,arrow(mO.highNeed-mN.highNeed,'wards'))
+      + cell('ours','Need-coverage score',mO.coverage,'%',arrow(mO.coverage-mN.coverage,'pts'))
+      + cell('ours','Population reached',mO.pop,'<small>k</small>',arrow(mO.pop-mN.pop,'k'));
+  }
+  function arrow(d,u){ if(d===0) return 'same as naive'; const up=d>0;
+    return `<span style="color:${up?'var(--teal)':'var(--coral)'}">${up?'▲':'▼'} ${Math.abs(d)} ${u}</span> vs naive`; }
+
+  function renderLens(a){
+    const missed=WARDS.filter(w=>w.depr>=.65 && !a.funded.has(w.id))
+      .sort((x,y)=>y.depr-x.depr);
+    document.getElementById('lens-chips').innerHTML = missed.length
+      ? missed.map(w=>`<span class="chip">${w.name} · deprivation <b>${w.depr.toFixed(2)}</b> · ${w.subs} submissions · <b>₹0</b></span>`).join('')
+      : `<span class="chip" style="border-color:var(--teal-dim);background:rgba(55,183,155,.08)">All high-need wards reached ✓</span>`;
+  }
+
+  const mN = metricsFor(naive);
+  function refresh(t){
+    const a = ours(t);
+    renderList('list-naive',naive,'naive');
+    renderList('list-ours',a,'ours');
+    renderMetrics(mN, metricsFor(a));
+    renderLens(naive); // the lens is about what the *naive* run misses
+    const s = t>=.8?'Equity-first':t>=.55?'Balanced':t>=.25?'Reach-leaning':'Reach-first';
+    document.getElementById('stance').textContent=s;
+  }
+  const dial=document.getElementById('dial');
+  dial.addEventListener('input',()=>refresh(dial.value/100));
+  refresh(1);
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# secrets — never commit these
+secrets/
+.env
+.env.local
+.env.*.local
+!.env.example
+*serviceAccount*.json
+*-key.json
+
+# runtime output
+output/
+state/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# node / build artifacts
+node_modules/
+package-lock.json
+
+# scratch / generated
+scratch_*
+*.pdf

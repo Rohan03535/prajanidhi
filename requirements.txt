@@ -1,0 +1,7 @@
+# PrajaNidhi runtime dependencies.
+#   Local dev also runs without these (pure-stdlib fallbacks), but the live
+#   deployment installs them for real Gemini/Vertex + CP-SAT + Vision.
+google-genai>=0.3          # Gemini via Vertex AI (extraction, letters, Vision) + embeddings
+ortools>=9.7               # CP-SAT allocation optimiser
+pillow>=10.0               # image handling for the Vision endpoint
+# google-cloud-speech>=2.0 # enable when wiring live IVR/voice transcription
