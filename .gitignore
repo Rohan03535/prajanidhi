@@ -24,3 +24,6 @@ package-lock.json
 # scratch / generated
 scratch_*
 *.pdf
+
+# editor/tooling
+.claude/
